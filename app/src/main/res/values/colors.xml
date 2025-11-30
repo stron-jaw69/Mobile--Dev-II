@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="maroon">#800000</color>
+    <color name="gray">#808080</color>
+
+    <color name= "color_worst_tip">#35BA01</color>
+    <color name= "color_best_tip">#DC1E0B</color>
+
+</resources>
