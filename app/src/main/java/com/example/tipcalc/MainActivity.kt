@@ -87,8 +87,8 @@ class MainActivity : AppCompatActivity() {
             ) {
             }
             override fun afterTextChanged(s: Editable?) {
-                Log.i(TAG, "afterTextChanged: $s")
-                computeTipAndTotal()
+                Log.i(TAG, "afterTextChanged: $s")  //log text changes
+                computeTipAndTotal()    //recalculate tip& total from base input
             }
         })
     }
@@ -108,8 +108,8 @@ class MainActivity : AppCompatActivity() {
         val ratio = tipPercent.toFloat() / tipSeekBar.max
         val color = ArgbEvaluator().evaluate(
             ratio,
-            worstTipColor,   // 0% is worst
-            bestTipColor     // 100% is best
+            worstTipColor,   // 0% for worst
+            bestTipColor     // 100% for best
         ) as Int
         tipDescriptionTextView.setTextColor(color)
     }
@@ -127,9 +127,9 @@ class MainActivity : AppCompatActivity() {
             totalAmountTextView.text = ""
             return
         }
-        val tipPercent = tipSeekBar.progress
+        val tipPercent = tipSeekBar.progress    //get tip percent from seek bar
         val tipAmount = baseAmount * tipPercent / 100.0
-        val totalAmount = baseAmount + tipAmount
+        val totalAmount = baseAmount + tipAmount    //caclculate the total bill
         tipAmountTextView.text = "%.2f".format(tipAmount)
         totalAmountTextView.text = "%.2f".format(totalAmount)
         val clearButton: Button = findViewById(R.id.clearButton)
